@@ -12,7 +12,7 @@ The GitHub settings that the release workflows, the branch rules and the [commun
     -F delete_branch_on_merge=true
   ```
 
-- **A `main` ruleset**: no deletion, no force push, and changes only through a pull request merged with squash. A change to a path in [CODEOWNERS](../.github/CODEOWNERS), such as the `/.ael/` architecture spec, needs its code owner's approval. Repository admins may bypass it, so the `versioning` job can push the release commit with `GH_TOKEN`:
+- **A `main` ruleset**: no deletion, no force push, and changes only through a pull request merged with squash. The proposed settings below require approval for changes to [CODEOWNERS](../.github/CODEOWNERS) paths, including `/.ael/`; enabling that requirement and the `AEL check` status in the live ruleset remains a rollout step. A sole code owner cannot approve their own pull request, so another eligible owner is needed for those changes. Repository admins may bypass it, so the `versioning` job can push the release commit with `GH_TOKEN`:
 
   ```bash
   gh api -X POST repos/justmatias/rulepack/rulesets --input - <<'EOF'

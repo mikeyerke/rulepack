@@ -17,7 +17,7 @@ uv sync                     # dev dependencies
 uv run pre-commit install   # installs the pre-commit and commit-msg hooks
 ```
 
-We are trialling [AEL](https://github.com/0xff-ai/ael) ([notes](../docs/ael-trial.md)): `.ael/` records the package boundaries and the decisions behind them, and `ael check --strict --depth` verifies the code against it. A change under `.ael/` needs its code owner's review. AEL runs only on macOS and Linux, so on Windows open the repository in the devcontainer in `.devcontainer/`, which installs it. Open a regular clone, not a `git worktree`, since git inside the container cannot follow a worktree's Windows path.
+We are trialling [AEL](https://github.com/0xff-ai/ael) ([notes](../docs/ael-trial.md)): `.ael/` records the package boundaries and the decisions behind them, and `ael check --strict --depth` verifies the code against it. Request the code owner's review for changes under `.ael/`; the repository ruleset does not yet enforce it. AEL runs only on macOS and Linux, so on Windows open the repository in the devcontainer in `.devcontainer/`, which installs it. Open a regular clone, not a `git worktree`, since git inside the container cannot follow a worktree's Windows path.
 
 ## Make a change
 
