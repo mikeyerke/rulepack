@@ -84,6 +84,41 @@ jobs:
           BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: bash scripts/check_release_owned_files.sh "origin/$BASE_REF"
 
+  # Checks the code against the architecture spec in .ael/ (trial, #229). A
+  # change under .ael/ is accepted here and reviewed by its code owner instead.
+  ael:
+    name: AEL check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install AEL
+        run: npm install --global @0xff-ai/ael@0.2.0
+
+      - name: Resolve the merge base
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if ! target=$(git merge-base "origin/$BASE_REF" HEAD); then
+            echo "::error::Cannot resolve the merge base of HEAD and origin/$BASE_REF"
+            exit 1
+          fi
+          echo "TARGET=$target" >> "$GITHUB_ENV"
+
+      - name: Check the code against .ael/
+        run: ael check --yes --strict --base "$TARGET"
+
+      - name: Summarize the spec changes
+        if: ${{ !cancelled() && env.TARGET != '' }}
+        run: ael diff --base "$TARGET" HEAD >> "$GITHUB_STEP_SUMMARY"
+
   tests:
     name: Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest

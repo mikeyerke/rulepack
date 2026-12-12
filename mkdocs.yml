@@ -6,6 +6,7 @@ repo_name: justmatias/rulepack
 edit_uri: edit/main/docs/
 
 exclude_docs: |
+  /ael-trial.md
   /maintaining.md
 
 theme:

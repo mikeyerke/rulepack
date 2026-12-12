@@ -12,7 +12,7 @@ The GitHub settings that the release workflows, the branch rules and the [commun
     -F delete_branch_on_merge=true
   ```
 
-- **A `main` ruleset**: no deletion, no force push, and changes only through a pull request merged with squash. Repository admins may bypass it, so the `versioning` job can push the release commit with `GH_TOKEN`:
+- **A `main` ruleset**: no deletion, no force push, and changes only through a pull request merged with squash. A change to a path in [CODEOWNERS](../.github/CODEOWNERS), such as the `/.ael/` architecture spec, needs its code owner's approval. Repository admins may bypass it, so the `versioning` job can push the release commit with `GH_TOKEN`:
 
   ```bash
   gh api -X POST repos/justmatias/rulepack/rulesets --input - <<'EOF'
@@ -22,12 +22,12 @@ The GitHub settings that the release workflows, the branch rules and the [commun
    "rules": [{"type": "deletion"}, {"type": "non_fast_forward"},
      {"type": "pull_request", "parameters": {"allowed_merge_methods": ["squash"],
        "required_approving_review_count": 0, "dismiss_stale_reviews_on_push": false,
-       "require_code_owner_review": false, "require_last_push_approval": false,
+       "require_code_owner_review": true, "require_last_push_approval": false,
        "required_review_thread_resolution": false}}]}
   EOF
   ```
 
-- **Required status checks** on the `main` ruleset, with branches kept up to date before merging: `Lint (Python 3.12)`, `Lint (Python 3.13)`, `Lint (Python 3.14)`, `Rulepack lint`, `Tests (Python 3.12)`, `Tests (Python 3.13)`, `Tests (Python 3.14)`, `Documentation`, `Portability (windows-latest)`, `Dependency vulnerability scan`, `Conventional PR title`, `Upgrade rule sources` and `Autoupdate pre-commit hooks`. A job that CI adds or renames must be added here and in Settings → Rules → main, or it stops blocking merges.
+- **Required status checks** on the `main` ruleset, with branches kept up to date before merging: `Lint (Python 3.12)`, `Lint (Python 3.13)`, `Lint (Python 3.14)`, `Rulepack lint`, `AEL check`, `Tests (Python 3.12)`, `Tests (Python 3.13)`, `Tests (Python 3.14)`, `Documentation`, `Portability (windows-latest)`, `Dependency vulnerability scan`, `Conventional PR title`, `Upgrade rule sources` and `Autoupdate pre-commit hooks`. A job that CI adds or renames must be added here and in Settings → Rules → main, or it stops blocking merges.
 - **Private vulnerability reporting**, where [SECURITY.md](../.github/SECURITY.md) sends reporters:
 
   ```bash

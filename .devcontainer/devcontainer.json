@@ -1,0 +1,11 @@
+{
+  "name": "rulepack",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+  "containerEnv": {
+    "UV_PROJECT_ENVIRONMENT": "/home/vscode/.venv"
+  },
+  "postCreateCommand": "pipx install uv && npm install --global @0xff-ai/ael@0.2.0 && uv sync"
+}

@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "invariant.selection_refused_like_lint": {
+      "verifier_symbols": {
+        "tests::packs::test_selection::test_add_preserves_files_when_the_source_cannot_build_the_pack": {
+          "file": "tests/packs/test_selection.py",
+          "signature_hash": "f9dce6ecee67fb7da14e8f252bedd9a91ebef3babc1231b6efaf292050d8b568",
+          "body_hash": "12ba7d9c8bc15b7cda9b2d050035f94a110a0f2cf68ead4fcc23fdd3f85ea392"
+        }
+      }
+    },
+    "operation.packs::load_packs": {
+      "signatures": {
+        "rulepack::packs::sources::load_packs": {
+          "file": "rulepack/packs/sources.py",
+          "signature_hash": "a092a7e89a124692088fc518377311ec3a88726ca6e49524588196af62b9a0cd"
+        }
+      }
+    }
+  }
+}

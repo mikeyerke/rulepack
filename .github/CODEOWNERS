@@ -1,0 +1,2 @@
+# The architecture spec: a change to it changes what `ael check` enforces.
+/.ael/ @justmatias
